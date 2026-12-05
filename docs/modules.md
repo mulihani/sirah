@@ -19,7 +19,9 @@ The Profile module handles personal branding and hero section content. It is ful
 **Resource:** `App\Filament\Resources\WorkResource`  
 **Routes:** `/{locale}/works`, `/{locale}/works/{slug}`
 
-The Works module uses a **Dynamic Content Builder** (JSON) instead of a simple text area, allowing for professional case studies.
+The Works module stores case-study content as JSON blocks from the content builder.
+
+The homepage and works list show records for the requested language with a non-null `published_at` at or before the current time. The detail route resolves a work by slug with language fallback. It currently applies no publication-date filter. The sitemap includes works with any non-null publication date, including future dates.
 
 ### Dynamic Blocks:
 1. **Rich Text**: Standard HTML content for narrative.
@@ -44,9 +46,10 @@ The Works module uses a **Dynamic Content Builder** (JSON) instead of a simple t
 - **Structured Data (JSON)**:
   - **Experience**: Title, Company, Period, Description.
   - **Education**: Degree, Institution, Period.
-  - **Skills**: Name, Level (Percentage/Rating).
-  - **Certifications**: Name, Issuer, Year.
-- **Toggle**: `is_active` to hidden/show specific language resumes.
+  - **Skills**: Name, category, icon, and a homepage visibility toggle. Levels are `beginner`, `intermediate`, `advanced`, and `expert`.
+  - **Certifications**: Name, issuer, year, and category.
+- **PDF**: Optional downloadable résumé.
+- **Visibility**: The résumé page and header link use the resolved record after language fallback. The page returns HTTP 404 and the header omits the link if the record is missing or inactive. Homepage skills use the requested language's record and the individual skill's `show_on_homepage` flag. The sitemap currently lists the résumé route regardless of activation.
 
 ---
 
@@ -56,7 +59,8 @@ The Works module uses a **Dynamic Content Builder** (JSON) instead of a simple t
 **Resource:** `App\Filament\Resources\PageResource`  
 **Route:** `/{locale}/{slug}`
 
-- **Navigation Support**: `display_position` allows placing page links in the `navbar`, `footer`, or `none`.
+- **Publication**: The detail route resolves published pages only and uses language fallback.
+- **Navigation Support**: `display_position` accepts `none`, `header`, `footer`, or `both` in the admin form. Public navigation includes only published pages in the application locale.
 - **Link Customization**: `link_title` allows a different name in the menu than the page title.
 
 ---
@@ -66,19 +70,20 @@ The Works module uses a **Dynamic Content Builder** (JSON) instead of a simple t
 **Model:** `App\Models\Category`  
 **Resource:** `App\Filament\Resources\CategoryResource`
 
-Sirah uses a **Polymorphic Category System** managed via a `type` column.
-- Current types: `work`, `page`.
-- Each category is language-specific.
+Categories are language-specific and grouped by the `type` column. The admin form supports `work`, `page`, `skill`, and `certification`.
+
+Works and pages use the nullable foreign key `category_id`. Skills and certifications store the selected category slug inside the résumé's JSON fields.
 
 ---
 
-## Settings Module ⚙️
+## Settings Module
 
-**Page:** `App\Filament\Resources\Settings\SettingResource` (Custom Edit-only Resource)  
+**Resource:** `App\Filament\Resources\Settings\SettingResource` (list and edit routes)
 **Model:** `App\Models\Setting`
 
-Managed as a **Single Record** (ID: 1).
-- **Identity**: Site name, Owner name, Site Logo, Favicon.
+The settings menu opens the seeded record with ID `1`.
+
+- **Identity**: Owner name, site logo, favicon, and a toggle for showing the site name beside the logo.
 - **Maintenance**: `site_active` toggle and `maintenance_message`.
 - **Global**: `contact_email`, `default_language`.
 
@@ -89,7 +94,7 @@ Managed as a **Single Record** (ID: 1).
 **Model:** `App\Models\SocialLink`  
 **Resource:** `App\Filament\Resources\SocialLinkResource`
 
-Dynamic, reorderable list of social presence. Icons are stored as string classes (e.g. FontAwesome or Heroicons classes).
+Links are ordered by `sort_order` in the public footer. Icons are stored as CSS class names, and the public layout loads Font Awesome and Devicon.
 
 ---
 
@@ -99,5 +104,5 @@ Dynamic, reorderable list of social presence. Icons are stored as string classes
 **Service:** `App\Services\ContactMailService`  
 **Mail:** `App\Mail\ContactMail`
 
-- Form validates inputs and sends directly to the `contact_email` setting.
+- The form validates inputs and allows up to six submissions per minute. The mail service sends to the configured `contact_email` and falls back to `mail.from.address`.
 - Uses `ContactMail` for clean, responsive email templates.

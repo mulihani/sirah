@@ -1,6 +1,6 @@
 {{-- $headerPages injected by ViewServiceProvider View Composer --}}
 <header class="sticky top-0 z-50 w-full border-b border-gray-100 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 flex items-center justify-between md:gap-4 md:py-2">
 
         {{-- Logo / Brand --}}
         <a href="{{ route('locale.home', ['locale' => app()->getLocale()]) }}"
@@ -19,7 +19,7 @@
         </a>
 
         {{-- Nav Links --}}
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <nav class="hidden md:flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
             <a href="{{ route('locale.home', ['locale' => app()->getLocale()]) }}"
                class="text-gray-600 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
                 {{ __('navigation.home') }}
@@ -28,44 +28,27 @@
                class="text-gray-600 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
                 {{ __('navigation.works') }}
             </a>
+            @if($isResumeActive ?? false)
             <a href="{{ route('locale.resume', ['locale' => app()->getLocale()]) }}"
                class="text-gray-600 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
                 {{ __('navigation.resume') }}
             </a>
+            @endif
             <a href="{{ route('locale.contact.show', ['locale' => app()->getLocale()]) }}"
                class="text-gray-600 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
                 {{ __('navigation.contact') }}
             </a>
 
-            @if ($headerPages->isNotEmpty())
-            <div class="relative" x-data="{ open: false }" @keydown.escape.window="open = false" @click.away="open = false">
-                <button @click="open = !open" class="flex items-center gap-1 text-gray-600 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
-                    {{ __('admin.resources.pages') }}
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </button>
-                <div x-show="open" 
-                     x-transition:enter="transition ease-out duration-200"
-                     x-transition:enter-start="opacity-0 scale-95"
-                     x-transition:enter-end="opacity-100 scale-100"
-                     x-transition:leave="transition ease-in duration-75"
-                     x-transition:leave-start="opacity-100 scale-100"
-                     x-transition:leave-end="opacity-0 scale-95"
-                     class="absolute end-0 mt-2 w-48 rounded-xl bg-white dark:bg-[#18181b] shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden z-50 divide-y divide-gray-100 dark:divide-gray-800"
-                     style="display: none;">
-                    <div class="p-1">
-                        @foreach ($headerPages as $p)
-                        <a href="{{ route('locale.page.show', ['locale' => app()->getLocale(), 'slug' => $p->slug]) }}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800/50 hover:text-violet-600 dark:hover:text-violet-400 transition-colors rounded-lg">
-                            {{ $p->link_title ?: $p->title }}
-                        </a>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-            @endif
+            @foreach ($headerPages as $page)
+                <a href="{{ route('locale.page.show', ['locale' => app()->getLocale(), 'slug' => $page->slug]) }}"
+                   class="text-gray-600 dark:text-gray-300 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
+                    {{ $page->link_title ?: $page->title }}
+                </a>
+            @endforeach
         </nav>
 
         {{-- Right Controls --}}
-        <div class="flex items-center gap-3">
+        <div class="flex shrink-0 items-center gap-3">
 
             {{-- Language Switcher --}}
             @include('layouts.partials.lang-switcher')
@@ -96,17 +79,14 @@
     <div id="mobile-menu" class="md:hidden hidden border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-950 px-4 py-4 space-y-2">
         <a href="{{ route('locale.home', ['locale' => app()->getLocale()]) }}" class="block py-2 text-gray-700 dark:text-gray-300">{{ __('navigation.home') }}</a>
         <a href="{{ route('locale.works.index', ['locale' => app()->getLocale()]) }}" class="block py-2 text-gray-700 dark:text-gray-300">{{ __('navigation.works') }}</a>
+        @if($isResumeActive ?? false)
         <a href="{{ route('locale.resume', ['locale' => app()->getLocale()]) }}" class="block py-2 text-gray-700 dark:text-gray-300">{{ __('navigation.resume') }}</a>
-        <a href="{{ route('locale.contact.show', ['locale' => app()->getLocale()]) }}" class="block py-2 text-gray-700 dark:text-gray-300">{{ __('navigation.contact') }}</a>
-        
-        @if ($headerPages->isNotEmpty())
-        <div class="border-t border-gray-100 dark:border-gray-800 my-2 pt-2">
-            <span class="block px-2 text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">{{ __('admin.resources.pages') }}</span>
-            @foreach ($headerPages as $p)
-            <a href="{{ route('locale.page.show', ['locale' => app()->getLocale(), 'slug' => $p->slug]) }}" class="block py-2 pl-4 text-gray-700 dark:text-gray-300">{{ $p->link_title ?: $p->title }}</a>
-            @endforeach
-        </div>
         @endif
+        <a href="{{ route('locale.contact.show', ['locale' => app()->getLocale()]) }}" class="block py-2 text-gray-700 dark:text-gray-300">{{ __('navigation.contact') }}</a>
+
+        @foreach ($headerPages as $page)
+            <a href="{{ route('locale.page.show', ['locale' => app()->getLocale(), 'slug' => $page->slug]) }}" class="block py-2 text-gray-700 dark:text-gray-300">{{ $page->link_title ?: $page->title }}</a>
+        @endforeach
     </div>
 </header>
 

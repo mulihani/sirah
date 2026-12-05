@@ -1,27 +1,27 @@
 <p align="center">
-    <img src="public/logo.png" width="200" alt="Sirah Logo" onerror="this.src='https://laravel.com/img/logomark.min.svg'; this.width=100;">
+    <img src="https://github.com/mulihani/sirah/blob/master/public/images/logo.png" width="200" alt="Sirah Logo" onerror="this.src='https://laravel.com/img/logomark.min.svg'; this.width=100;">
 </p>
 
-# Sirah 🚀
+# Sirah
 
 **Sirah** is a modern, open-source portfolio and resume management system built with **Laravel 13**, **Filament 5**, **Alpine.js**, and **Tailwind CSS 4**. Designed for developers, designers, and professionals who want a beautiful, multi-language portfolio that is easy to manage.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- 🌍 **Multi-language Support**: Fully translatable into **Arabic** and **English** with native RTL (Right-to-Left) support.
-- 🛠️ **Filament Admin Panel**: A powerful and sleek administrative interface to manage your content effortlessly.
-- 💼 **Portfolio Management**: Showcase your projects (Works) with a dynamic content builder for flexible layouts.
-- 📄 **Resume System**: Structured sections for Education, Experience, Skills, and Certifications.
-- 🎨 **Dynamic Branding**: Customize your site name, logo, favicon, and social links directly from the admin panel.
-- 📱 **Fully Responsive**: Optimized for all devices, from mobile to desktop.
-- 🔍 **SEO Ready**: Dynamic `sitemap.xml`, optimized `robots.txt`, and meta tag support.
-- 🔒 **Security**: CSRF protection, XSS-safe templates, rate-limited contact form.
+- **Multi-language Support**: Fully translatable into **Arabic** and **English** with native RTL (Right-to-Left) support.
+- **Filament Admin Panel**: A powerful and sleek administrative interface to manage your content effortlessly.
+- **Portfolio Management**: Showcase your projects (Works) with a dynamic content builder for flexible layouts.
+- **Resume System**: Structured sections for Education, Experience, Skills, and Certifications.
+- **Dynamic Branding**: Customize your site name, logo, favicon, and social links directly from the admin panel.
+- **Fully Responsive**: Optimized for all devices, from mobile to desktop.
+- **SEO Ready**: Dynamic `sitemap.xml`, optimized `robots.txt`, and meta tag support.
+- **Security**: CSRF protection, XSS-safe templates, rate-limited contact form.
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 
 - **Framework**: [Laravel 13](https://laravel.com)
 - **Admin Panel**: [Filament 5](https://filamentphp.com)
@@ -31,12 +31,12 @@
 
 ---
 
-## 🛠️ Installation
+## Installation
 
 ### 1. Prerequisites
-- PHP 8.3 or higher
-- Composer
-- Node.js & NPM
+- PHP 8.3, 8.4, or 8.5
+- Composer 2.x
+- Node.js `^20.19.0 || >=22.12.0` and npm
 - SQLite (or your preferred database)
 
 ### 2. Clone the Repository
@@ -79,11 +79,11 @@ php artisan serve
 ```
 Visit `http://localhost:8000` to see your portfolio, and `http://localhost:8000/admin` to access the admin panel.
 
-> ⚠️ **Security**: Change the default admin password immediately after installation.
+> **Security**: Change the default admin password immediately after installation.
 
 ---
 
-## 📁 Project Structure Highlights
+## Project Structure Highlights
 
 ```
 app/
@@ -104,13 +104,13 @@ lang/
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 *(Coming Soon — run `php artisan sirah:install` to see it live)*
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request. For major changes, open an issue first.
 
@@ -130,12 +130,12 @@ Contributions are welcome! Please feel free to submit a Pull Request. For major 
 
 ---
 
-## 📄 License
+## License
 
 Distributed under the **MIT License**. See `LICENSE` for more information.
 
 ---
 
 <p align="center">
-    Made with ❤️ for the open-source community.
+    Made for the open-source community.
 </p>
