@@ -7,11 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Enabled the account profile page in the admin panel so administrators can update their account details.
+
+### Changed
+
+- Show page links directly in the desktop header and in the main mobile menu.
+- Updated the README's logo link and runtime requirements and removed decorative emoji.
+- Updated the installation, architecture, database, localization, and module guides. The installation guide now documents how to initialize either SQLite or MySQL.
+
+### Fixed
+
+- Hide the résumé link in the header and return HTTP 404 when the résumé is inactive or missing.
+- Create the default SQLite database file during installation if it is missing.
+
+### Planned
+
+- Screenshot gallery in README
+- Automated tests (Feature & Unit)
+- Additional error pages (403, 419, 429)
+- `CHANGELOG.md` auto-generation via CI
+
+---
+
 ## [1.0.0] — 2026-04-29
 
 ### Added
 - **Multi-language portfolio system** with full Arabic (RTL) and English support
-- **Filament 5 Admin Panel** with 6 resources: Profile, Work, Resume, Page, Category, SocialLink, Setting
+- **Filament 5 Admin Panel** with 7 resources: Profile, Work, Resume, Page, Category, SocialLink, Setting
 - **Dynamic Content Builder** for Works — rich text, feature grids, image galleries, and more
 - **Portfolio Management**: Works with categories, cover images, slugs, and published date
 - **Resume System**: Education, Experience, Skills (with icons), and Certifications
@@ -34,13 +60,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `throttle:6,1` middleware to `POST /contact`
 - Added `database/database.sqlite` to `.gitignore` to prevent leaking development data
 - Production `.env` defaults: `APP_DEBUG=false`, `APP_ENV=production`, `LOG_LEVEL=warning`
-
----
-
-## [Unreleased]
-
-### Planned
-- Screenshot gallery in README
-- Automated tests (Feature & Unit)
-- Additional error pages (403, 419, 429)
-- `CHANGELOG.md` auto-generation via CI
